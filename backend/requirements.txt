@@ -1,0 +1,7 @@
+ultralytics==8.2.0
+opencv-python==4.9.0.80
+numpy==1.26.4
+flask==3.0.3
+flask-cors==4.0.1
+filterpy==1.4.5
+scipy==1.13.0
