@@ -1,11 +1,18 @@
 export interface Threat {
-  person_id:      number;
-  bbox:           [number, number, number, number];
-  in_zone:        boolean;
-  loiter_seconds: number;
-  threat_score:   number;
-  risk_level:     "Low" | "Medium" | "High";
-  explanation:    string;
+  person_id:           number;
+  bbox:                [number, number, number, number];
+  in_zone:             boolean;
+  near_zone:           boolean;
+  loiter_seconds:      number;
+  peripheral_seconds:  number;
+  crowd_count:         number;
+  behaviour_summary:   string;
+  behaviour_anomalies: string[];
+  threat_score:        number;
+  risk_level:          "Low" | "Medium" | "High";
+  explanation:         string;
+  weapon_detected:     boolean;
+  gun_detected:        boolean;
 }
 
 export interface CurrentStatus {
@@ -17,14 +24,15 @@ export interface CurrentStatus {
 }
 
 export interface Alert {
-  id:          number;
-  timestamp:   string;
-  person_id:   number;
-  zone:        string;
-  loiter_sec:  number;
-  score:       number;
-  risk:        "Low" | "Medium" | "High";
-  explanation: string;
+  id:              number;
+  timestamp:       string;
+  person_id:       number;
+  zone_name:       string;   // backend sends zone_name
+  loiter_time:     number;   // backend sends loiter_time
+  threat_score:    number;   // backend sends threat_score
+  risk_level:      "Low" | "Medium" | "High";  // backend sends risk_level
+  explanation:     string;
+  llm_explanation?: string;
 }
 
 export interface AlertsResponse {

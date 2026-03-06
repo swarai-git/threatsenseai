@@ -57,3 +57,4 @@ class PersonDetector:
                     boxes.append([x1, y1, x2, y2])
 
         return np.array(boxes, dtype=float) if boxes else np.empty((0, 4))
+        

@@ -6,9 +6,9 @@ export default function Alerts() {
   const { data, loading } = usePolling(getAlerts, 3000);
   const alerts = data?.alerts ?? [];
 
-  const high   = alerts.filter(a => a.risk === "High").length;
-  const medium = alerts.filter(a => a.risk === "Medium").length;
-
+  const high   = alerts.filter(a => a.risk_level === "High").length;
+  const medium = alerts.filter(a => a.risk_level === "Medium").length;
+  
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
