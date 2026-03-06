@@ -125,7 +125,7 @@ function Divider() {
   return <div style={{ height: 1, background: C.border, margin: "0" }} />;
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+/*function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
       fontFamily: "'DM Mono',monospace", fontSize: 10,
@@ -133,7 +133,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
       textTransform: "uppercase", marginBottom: 14,
     }}>{children}</div>
   );
-}
+}*/
 
 function Card({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (

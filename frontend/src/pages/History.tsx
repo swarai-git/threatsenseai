@@ -7,11 +7,16 @@ export default function History() {
   const alerts   = data?.alerts ?? [];
 
   // Count by risk
-  const counts = alerts.reduce((acc, a) => {
+  /*const counts = alerts.reduce((acc, a) => {
     acc[a.risk] = (acc[a.risk] ?? 0) + 1;
     return acc;
   }, {} as Record<string, number>);
+*/
 
+const counts = alerts.reduce((acc, a) => {
+    acc[a.risk_level] = (acc[a.risk_level] ?? 0) + 1;
+    return acc;
+}, {} as Record<string, number>);
   return (
     <div className="p-6 space-y-6">
       <h2 className="font-head text-2xl font-black text-text-bright tracking-wide">
@@ -51,11 +56,12 @@ export default function History() {
               <span className="font-mono text-text-dim shrink-0">
                 {new Date(a.timestamp).toLocaleTimeString()}
               </span>
-              <span className={`shrink-0 font-bold
-                ${a.risk === "High" ? "text-danger" :
-                  a.risk === "Medium" ? "text-amber" : "text-green"}`}>
-                {a.risk}
-              </span>
+              // Lines 55-57 - change a.risk to a.risk_level
+<span className={`shrink-0 font-bold
+  ${a.risk_level === "High" ? "text-danger" :
+    a.risk_level === "Medium" ? "text-amber" : "text-green"}`}>
+  {a.risk_level}
+</span>
               <span className="text-text-dim">{a.explanation}</span>
             </div>
           ))}
